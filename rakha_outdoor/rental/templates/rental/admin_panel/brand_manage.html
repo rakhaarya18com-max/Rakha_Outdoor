@@ -1,0 +1,96 @@
+{% extends 'rental/admin_panel/base_admin.html' %}
+{% block content %}
+<div class="glass-admin p-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+        <h4 class="fw-bold mb-1"><i class="bi bi-award-fill me-2" style="color:#6ef7b2;"></i>Kelola Logo & Pilihan Brand — Admin</h4>
+        <p class="small text-white-50 mb-0">Admin dapat langsung <strong>mengubah foto logo brand</strong> setiap kolom, mengganti nama, urutan tampil, atau menambah brand baru.</p>
+    </div>
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-light btn-sm rounded-pill px-3"><i class="bi bi-arrow-left me-1"></i>Kembali ke Dashboard</a>
+</div>
+
+<div class="glass-admin p-4 mb-4">
+    <h6 class="fw-bold mb-3"><i class="bi bi-plus-circle me-2" style="color:#6ef7b2;"></i>Tambah Brand Baru</h6>
+    <form method="post" enctype="multipart/form-data" class="row g-3 align-items-end">
+        {% csrf_token %}
+        <input type="hidden" name="aksi" value="tambah">
+        <div class="col-md-3">
+            <label class="form-label small text-white-50 mb-1">Nama Brand</label>
+            {{ form_tambah.nama_brand }}
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small text-white-50 mb-1">Upload Logo (Foto)</label>
+            {{ form_tambah.logo }}
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small text-white-50 mb-1">Atau URL Logo</label>
+            {{ form_tambah.logo_url }}
+        </div>
+        <div class="col-md-1">
+            <label class="form-label small text-white-50 mb-1">Urutan</label>
+            {{ form_tambah.urutan }}
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-success w-100 rounded-pill fw-semibold">
+                <i class="bi bi-plus-lg me-1"></i>Tambah
+            </button>
+        </div>
+    </form>
+</div>
+
+<div class="row g-3">
+    {% for b in brand_list %}
+    <div class="col-sm-6 col-lg-3">
+        <div class="glass-admin h-100 overflow-hidden d-flex flex-column p-3">
+            <div class="bg-white rounded-3 d-flex align-items-center justify-content-center mb-3" style="height:95px; overflow:hidden; padding:10px;">
+                {% if b.get_logo %}
+                    <img src="{{ b.get_logo }}" alt="{{ b.nama_brand }}" style="max-height:75px; max-width:100%; object-fit:contain;">
+                {% else %}
+                    <span class="fw-bold text-success fs-5 text-center">{{ b.nama_brand }}</span>
+                {% endif %}
+            </div>
+
+            <form method="post" enctype="multipart/form-data" class="d-flex flex-column flex-grow-1">
+                {% csrf_token %}
+                <input type="hidden" name="aksi" value="update">
+                <input type="hidden" name="brand_id" value="{{ b.id }}">
+
+                <div class="mb-2">
+                    <label class="form-label small text-white-50 mb-1">Nama Brand</label>
+                    <input type="text" name="nama_brand" value="{{ b.nama_brand }}" class="form-control form-control-sm" required>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small text-white-50 mb-1">Ganti Foto Logo (Upload)</label>
+                    <input type="file" name="logo" accept="image/*" class="form-control form-control-sm">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small text-white-50 mb-1">Atau URL Logo</label>
+                    <input type="url" name="logo_url" value="{{ b.logo_url|default:'' }}" placeholder="https://..." class="form-control form-control-sm">
+                </div>
+                <div class="row g-2 mb-3 align-items-center">
+                    <div class="col-6">
+                        <label class="form-label small text-white-50 mb-1">Urutan</label>
+                        <input type="number" name="urutan" value="{{ b.urutan }}" min="0" class="form-control form-control-sm">
+                    </div>
+                    <div class="col-6 pt-3">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" name="aktif" id="aktif{{ b.id }}" {% if b.aktif %}checked{% endif %}>
+                            <label class="form-check-label small" for="aktif{{ b.id }}">Tampil</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex gap-2 mt-auto">
+                    <button type="submit" class="btn btn-success btn-sm rounded-pill flex-grow-1">
+                        <i class="bi bi-save me-1"></i>Simpan
+                    </button>
+                    <a href="{% url 'admin_hapus_brand' b.id %}" onclick="return confirm('Hapus brand {{ b.nama_brand }}?')" class="btn btn-outline-danger btn-sm rounded-pill" title="Hapus Brand">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center text-white-50 py-5">Belum ada data brand.</div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'rental/base.html' %}
+{% block content %}
+<div class="bg-animated" style="background-image: url('https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1920&q=80');"></div>
+<div class="bg-overlay"></div>
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="glass-panel p-4">
+            <h5 class="fw-bold mb-1 text-warning">Pelaporan Kerusakan Alat</h5>
+            <small class="text-white-50 d-block mb-3">Laporan tidak langsung mengubah stok sebelum diperiksa admin.</small>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-warning w-100 rounded-pill fw-bold">Kirim Laporan</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="glass-panel p-4">
+            <h5 class="fw-bold mb-3">Riwayat Laporan Kerusakan Saya</h5>
+            <div class="table-responsive bg-white text-dark rounded-3 p-2">
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Alat</th><th>Unit</th><th>Deskripsi</th><th>Status</th></tr></thead>
+                    <tbody>
+                        {% for l in laporan_list %}
+                        <tr><td>{{ l.produk.nama_produk }}</td><td>{{ l.jumlah_rusak }}</td><td>{{ l.deskripsi_kerusakan|truncatewords:10 }}</td><td><span class="badge bg-warning text-dark">{{ l.get_status_display }}</span></td></tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="text-center text-muted">Belum ada laporan kerusakan.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

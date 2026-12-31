@@ -1,0 +1,30 @@
+{% extends 'rental/admin_panel/base_admin.html' %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="glass-admin p-4">
+            <h5 class="fw-bold mb-3">Tambah Kategori</h5>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-success w-100 rounded-pill">Simpan Kategori</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="glass-admin p-4">
+            <h5 class="fw-bold mb-3">Daftar Kategori</h5>
+            <div class="table-responsive bg-white text-dark rounded-3 p-2">
+                <table class="table table-bordered table-sm mb-0">
+                    <thead class="table-dark"><tr><th>ID</th><th>Nama Kategori</th><th>Deskripsi</th></tr></thead>
+                    <tbody>
+                        {% for k in kategori_list %}
+                        <tr><td>{{ k.id }}</td><td>{{ k.nama_kategori }}</td><td>{{ k.deskripsi }}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

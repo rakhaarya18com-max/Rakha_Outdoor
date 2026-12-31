@@ -1,0 +1,18 @@
+{% extends 'rental/base.html' %}
+{% block content %}
+<div class="bg-animated" style="background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1920&q=80');"></div>
+<div class="bg-overlay"></div>
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="glass-panel shadow-lg p-4 p-md-5">
+            <h4 class="text-center fw-bold mb-1">Daftar Akun Penyewa</h4>
+            <p class="text-center small text-white-50 mb-4">Nikmati kemudahan sewa 20+ alat pendakian</p>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-success w-100 py-2 mt-2 rounded-pill fw-bold">Daftar Sekarang</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

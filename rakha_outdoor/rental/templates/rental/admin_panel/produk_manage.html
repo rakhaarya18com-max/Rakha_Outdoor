@@ -1,0 +1,44 @@
+{% extends 'rental/admin_panel/base_admin.html' %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="glass-admin p-4">
+            <h5 class="fw-bold mb-3">Tambah Alat</h5>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-success w-100 rounded-pill">Simpan Alat</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="glass-admin p-4">
+            <h5 class="fw-bold mb-3">Daftar Inventaris Alat ({{ produk_list|length }})</h5>
+            <div class="table-responsive bg-white text-dark rounded-3 p-2">
+                <table class="table table-bordered table-sm align-middle mb-0">
+                    <thead class="table-dark"><tr><th>Foto</th><th>Nama</th><th>Total</th><th>Siap</th><th>Rusak</th><th>Status</th><th>Aksi</th></tr></thead>
+                    <tbody>
+                        {% for p in produk_list %}
+                        <tr>
+                            <td>{% if p.get_gambar %}<img src="{{ p.get_gambar }}" style="width:45px;height:35px;object-fit:cover;" class="rounded">{% else %}-{% endif %}</td>
+                            <td>{{ p.nama_produk }}</td>
+                            <td>{{ p.stok_total }}</td>
+                            <td><span class="badge bg-success">{{ p.stok }}</span></td>
+                            <td><span class="badge bg-danger">{{ p.stok_rusak }}</span></td>
+                            <td>{% if p.status %}<span class="badge bg-primary">Aktif</span>{% else %}<span class="badge bg-secondary">Nonaktif</span>{% endif %}</td>
+                            <td class="text-nowrap">
+                                <a href="{% url 'admin_edit_produk' p.id %}" class="btn btn-sm btn-warning">Edit</a>
+                                {% if p.stok_rusak > 0 %}
+                                    <a href="{% url 'admin_perbaiki_produk' p.id %}" class="btn btn-sm btn-success" onclick="return confirm('Tandai 1 unit sudah diperbaiki dan siap sewa?')">Diperbaiki</a>
+                                {% endif %}
+                                <a href="{% url 'admin_toggle_produk' p.id %}" class="btn btn-sm btn-outline-dark">Toggle</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

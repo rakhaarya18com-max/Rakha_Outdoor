@@ -1,0 +1,35 @@
+{% extends 'rental/base.html' %}
+{% load static %}
+{% block content %}
+<div class="bg-animated" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80');"></div>
+<div class="bg-overlay"></div>
+<div class="row justify-content-center align-items-center" style="min-height: 76vh;">
+    <div class="col-md-5 col-lg-4">
+        <div class="glass-panel shadow-lg p-4 p-md-5">
+            <div class="text-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="60" height="60" class="rounded-3 float-slow mb-1">
+                    <rect width="120" height="120" rx="22" fill="#0f1f19"/>
+                    <path d="M28 92V28h34c16 0 26 9 26 23 0 11-7 19-18 22l22 19H72L53 75H45v17H28zm17-32h15c7 0 11-4 11-10s-4-9-11-9H45v19z" fill="#1B4332" stroke="#D4A373" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M28 74l20-24 14 16 10-12 20 20" fill="none" stroke="#D4A373" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="88" cy="30" r="4" fill="#D4A373"/>
+                </svg>
+                <h3 class="fw-bold mt-2 mb-1">Login</h3>
+                <p class="small text-white-50 mb-0">Masuk ke Rakha Outdoor Majalengka</p>
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Username</label>
+                    <input type="text" name="username" class="form-control" placeholder="Masukkan username" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold">Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="Masukkan password" required>
+                </div>
+                <button type="submit" class="btn btn-success w-100 py-2 fw-bold rounded-pill">Masuk</button>
+            </form>
+            <p class="text-center small mt-4 mb-0">Belum punya akun? <a href="{% url 'register' %}" style="color:#6ef7b2;">Daftar di sini</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

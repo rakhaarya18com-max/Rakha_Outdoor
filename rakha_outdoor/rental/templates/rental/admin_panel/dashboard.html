@@ -1,0 +1,134 @@
+{% extends 'rental/admin_panel/base_admin.html' %}
+{% block content %}
+<style>
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-card { opacity: 0; animation: fadeInUp 0.6s ease-out forwards; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .animate-card:nth-child(1) { animation-delay: 0.05s; }
+    .animate-card:nth-child(2) { animation-delay: 0.12s; }
+    .animate-card:nth-child(3) { animation-delay: 0.19s; }
+    .animate-card:nth-child(4) { animation-delay: 0.26s; }
+    .stat-card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(110, 247, 178, 0.2); }
+    .section-fade { opacity: 0; animation: fadeInUp 0.7s ease-out 0.3s forwards; }
+    .table-glass { background: rgba(12, 24, 20, 0.65); border-radius: 12px; overflow: hidden; }
+    .table-glass th { background: rgba(25, 135, 84, 0.35) !important; color: #fff; font-size: 0.85rem; }
+    .table-glass td { background: transparent !important; color: rgba(255,255,255,0.9); font-size: 0.86rem; }
+</style>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3 animate-card"><div class="glass-admin stat-card p-4 border-start border-4 border-primary"><h6 class="text-white-50 mb-1">Total Alat</h6><h2 class="fw-bold mb-0 counter" data-target="{{ total_produk }}">0</h2></div></div>
+    <div class="col-md-3 animate-card"><div class="glass-admin stat-card p-4 border-start border-4 border-danger"><h6 class="text-white-50 mb-1">Customer</h6><h2 class="fw-bold mb-0 counter" data-target="{{ total_customer }}">0</h2></div></div>
+    <div class="col-md-3 animate-card"><div class="glass-admin stat-card p-4 border-start border-4 border-warning"><h6 class="text-white-50 mb-1">Perlu Verifikasi</h6><h2 class="fw-bold mb-0 counter" data-target="{{ total_verifikasi }}">0</h2></div></div>
+    <div class="col-md-3 animate-card"><div class="glass-admin stat-card p-4 border-start border-4 border-success"><h6 class="text-white-50 mb-1">Total Transaksi</h6><h2 class="fw-bold mb-0 counter" data-target="{{ total_transaksi }}">0</h2></div></div>
+</div>
+
+<div class="row g-4 mb-4 section-fade">
+    <div class="col-md-4"><div class="glass-admin stat-card p-3"><small class="text-white-50">Total Pendapatan Lunas</small><h4 class="fw-bold mb-0" style="color:#6ef7b2;">Rp {{ total_pendapatan|floatformat:0 }}</h4></div></div>
+    <div class="col-md-4"><div class="glass-admin stat-card p-3"><small class="text-white-50">Sedang Disewa</small><h4 class="fw-bold mb-0 text-info">{{ total_disewa }} order</h4></div></div>
+    <div class="col-md-4"><div class="glass-admin stat-card p-3"><small class="text-white-50">Laporan Kerusakan Menunggu</small><h4 class="fw-bold mb-0 text-danger">{{ total_kerusakan }} laporan</h4></div></div>
+</div>
+
+<div class="row g-4 mb-4 section-fade">
+    <div class="col-lg-8">
+        <div class="glass-admin p-4 h-100">
+            <h5 class="fw-bold mb-1"><i class="bi bi-graph-up-arrow me-2" style="color:#6ef7b2;"></i>Grafik Tren Penyewaan Naik-Turun</h5>
+            <small class="text-white-50 d-block mb-3">{% if is_sample_data %}Simulasi tren 2024 (otomatis berubah ke data asli saat ada transaksi){% else %}Data SQLite per bulan{% endif %}</small>
+            <div style="height:280px;"><canvas id="rentalChart"></canvas></div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="glass-admin p-4 h-100">
+            <h5 class="fw-bold mb-1"><i class="bi bi-pie-chart-fill me-2 text-warning"></i>Alat per Kategori</h5>
+            <div style="height:260px;"><canvas id="kategoriChart"></canvas></div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4 section-fade">
+    <div class="col-lg-6">
+        <div class="glass-admin p-4 h-100">
+            <h5 class="fw-bold mb-3"><i class="bi bi-trophy-fill me-2 text-warning"></i>Top 5 Alat Pendakian</h5>
+            <div style="height:240px;"><canvas id="topProdukChart"></canvas></div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="glass-admin p-4 h-100">
+            <h5 class="fw-bold mb-3"><i class="bi bi-exclamation-triangle-fill me-2 text-danger"></i>Peringatan Stok Menipis (&le; 6)</h5>
+            <div class="table-responsive table-glass">
+                <table class="table table-sm mb-0">
+                    <thead><tr><th class="ps-3">Alat</th><th>Siap</th><th class="pe-3">Rusak</th></tr></thead>
+                    <tbody>
+                        {% for p in stok_menipis %}
+                        <tr><td class="ps-3">{{ p.nama_produk }}</td><td><span class="badge bg-warning text-dark">{{ p.stok }}</span></td><td class="pe-3">{{ p.stok_rusak }}</td></tr>
+                        {% empty %}
+                        <tr><td colspan="3" class="text-center text-white-50 py-3">Semua stok aman.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+    document.querySelectorAll('.counter').forEach(c => {
+        const target = +c.getAttribute('data-target');
+        let cur = 0; const inc = Math.max(1, target / 30);
+        const t = setInterval(() => { cur += inc; if (cur >= target) { c.innerText = target; clearInterval(t); } else { c.innerText = Math.ceil(cur); } }, 25);
+    });
+    const ctxLine = document.getElementById('rentalChart').getContext('2d');
+    const grad = ctxLine.createLinearGradient(0, 0, 0, 280);
+    grad.addColorStop(0, 'rgba(110, 247, 178, 0.45)'); grad.addColorStop(1, 'rgba(25, 135, 84, 0.02)');
+    new Chart(ctxLine, {
+        type: 'line',
+        data: { labels: {{ chart_labels|safe }}, datasets: [{ label: 'Penyewaan', data: {{ chart_data|safe }}, borderColor: '#6ef7b2', backgroundColor: grad, borderWidth: 3, tension: 0.4, fill: true }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#fff' } } }, scales: { x: { ticks: { color: '#ddd' } }, y: { beginAtZero: true, ticks: { color: '#ddd', precision: 0 } } } }
+    });
+    new Chart(document.getElementById('kategoriChart'), {
+        type: 'doughnut',
+        data: { labels: {{ kat_labels|safe }}, datasets: [{ data: {{ kat_data|safe }}, backgroundColor: ['#6ef7b2', '#0d6efd', '#ffc107', '#dc3545', '#0dcaf0', '#6f42c1'] }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#fff' } } } }
+    });
+    new Chart(document.getElementById('topProdukChart'), {
+        type: 'bar',
+        data: { labels: {{ top_labels|safe }}, datasets: [{ label: 'Unit', data: {{ top_data|safe }}, backgroundColor: 'rgba(110, 247, 178, 0.75)', borderRadius: 6 }] },
+        options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { color: '#ddd' } }, y: { ticks: { color: '#fff' } } } }
+    });
+</script>
+
+<div class="glass-admin p-4 mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h5 class="fw-bold mb-0"><i class="bi bi-images me-2" style="color: #6ef7b2;"></i>Dokumentasi & Galeri Alat</h5>
+            <small class="text-white-50">Kumpulan foto asli peralatan Rakha Outdoor Majalengka</small>
+        </div>
+        <a href="{% url 'admin_dokumentasi' %}" class="btn btn-outline-light btn-sm rounded-pill px-3">Buka Semua Dokumentasi</a>
+    </div>
+    <div class="row g-3">
+        <div class="col-6 col-md-3">
+            <div class="rounded-3 overflow-hidden border border-secondary border-opacity-25">
+                <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80" class="img-fluid" style="height:130px;width:100%;object-fit:cover;" alt="Tenda Kap 4">
+                <div class="p-2 bg-dark bg-opacity-75 small fw-semibold text-truncate">Tenda Kap 4 Double Layer</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="rounded-3 overflow-hidden border border-secondary border-opacity-25">
+                <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=80" class="img-fluid" style="height:130px;width:100%;object-fit:cover;" alt="Carrier Eiger 60L">
+                <div class="p-2 bg-dark bg-opacity-75 small fw-semibold text-truncate">Carrier Eiger 60L</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="rounded-3 overflow-hidden border border-secondary border-opacity-25">
+                <img src="https://images.unsplash.com/photo-1517824806704-9040b037703b?auto=format&fit=crop&w=800&q=80" class="img-fluid" style="height:130px;width:100%;object-fit:cover;" alt="Sleeping Bag">
+                <div class="p-2 bg-dark bg-opacity-75 small fw-semibold text-truncate">Sleeping Bag Polar Warm</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="rounded-3 overflow-hidden border border-secondary border-opacity-25">
+                <img src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=800&q=80" class="img-fluid" style="height:130px;width:100%;object-fit:cover;" alt="Kompor Portable">
+                <div class="p-2 bg-dark bg-opacity-75 small fw-semibold text-truncate">Kompor Portable & Nesting</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

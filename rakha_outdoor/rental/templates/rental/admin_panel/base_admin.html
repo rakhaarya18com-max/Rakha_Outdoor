@@ -1,0 +1,241 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Rakha Outdoor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(rgba(10, 22, 18, 0.76), rgba(10, 22, 18, 0.9)),
+                        url('https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            color: #ffffff;
+        }
+        .sidebar {
+    background: rgba(12, 30, 23, 0.35) !important;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+        .sidebar .nav-link { color: rgba(255,255,255,0.85); border-radius: 10px; padding: 10px 14px; transition: all 0.2s; }
+        .sidebar .nav-link:hover { background: rgba(110,247,178,0.2); color: #6ef7b2; }
+        .glass-admin {
+    background: rgba(12, 30, 23, 0.45);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+}
+
+        @keyframes adminSlowPan {
+            0% { transform: scale(1.0) translate(0, 0); }
+            50% { transform: scale(1.08) translate(1%, -1%); }
+            100% { transform: scale(1.0) translate(-1%, 0.5%); }
+        }
+        @keyframes adminDriftOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+            50% { transform: translate(-24px, -28px) scale(1.1); opacity: 0.34; }
+        }
+        .admin-bg-animated {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background-image: url('https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1920&q=90](https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1920&q=90');
+            background-size: cover;
+            background-position: center;
+            animation: adminSlowPan 34s ease-in-out infinite alternate;
+            filter: blur(2px);
+        }
+        .bg-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(135deg, rgba(8, 22, 16, 0.30), rgba(10, 20, 18, 0.40));
+}
+        .admin-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(75px);
+            z-index: -1;
+            pointer-events: none;
+            animation: adminDriftOrb 20s ease-in-out infinite;
+        }
+        .admin-orb-1 { width: 320px; height: 320px; background: rgba(110, 247, 178, 0.18); top: 8%; right: 6%; }
+        .admin-orb-2 { width: 260px; height: 260px; background: rgba(212, 163, 115, 0.14); bottom: 10%; left: 18%; animation-delay: 5s; }
+    </style>
+</head>
+<body>
+<div class="admin-bg-animated"></div>
+<div class="admin-bg-overlay"></div>
+<div class="admin-orb admin-orb-1"></div>
+<div class="admin-orb admin-orb-2"></div>
+<div class="d-flex">
+    <div class="sidebar p-3 d-flex flex-column">
+        <div class="text-center mb-4 pb-3 border-bottom border-secondary">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="48" height="48" class="rounded-3 mb-2">
+                <rect width="120" height="120" rx="22" fill="#0f1f19"/>
+                <path d="M28 92V28h34c16 0 26 9 26 23 0 11-7 19-18 22l22 19H72L53 75H45v17H28zm17-32h15c7 0 11-4 11-10s-4-9-11-9H45v19z" fill="#1B4332" stroke="#D4A373" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M28 74l20-24 14 16 10-12 20 20" fill="none" stroke="#D4A373" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="88" cy="30" r="4" fill="#D4A373"/>
+            </svg>
+            <h6 class="fw-bold mb-0 mt-1">RAKHA OUTDOOR</h6>
+            <small class="text-white-50">Admin Panel</small>
+        </div>
+        <ul class="nav flex-column gap-1 flex-grow-1">
+            <li class="nav-item"><a href="{% url 'admin_dashboard' %}" class="nav-link"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+            <li class="nav-item"><a href="{% url 'admin_produk' %}" class="nav-link"><i class="bi bi-box-seam me-2"></i>Inventaris Alat</a></li>
+            <li class="nav-item"><a href="{% url 'admin_kategori' %}" class="nav-link"><i class="bi bi-tags me-2"></i>Kategori</a></li>
+            <li class="nav-item"><a href="{% url 'admin_transaksi' %}" class="nav-link"><i class="bi bi-receipt me-2"></i>Transaksi & Penyerahan</a></li>
+            <li class="nav-item"><a href="{% url 'admin_kerusakan' %}" class="nav-link"><i class="bi bi-exclamation-triangle me-2"></i>Pemeriksaan Kerusakan</a></li>
+            <li class="nav-item"><a href="{% url 'admin_jadwal' %}" class="nav-link"><i class="bi bi-calendar-event me-2"></i>Riwayat Penggunaan</a></li>
+            <li class="nav-item"><a href="{% url 'admin_brand' %}" class="btn btn-sm btn-outline-light rounded-pill px-3 me-1"><i class="bi bi-award me-1"></i>Brand</a>
+                    <a href="{% url 'admin_dokumentasi' %}" class="nav-link"><i class="bi bi-images me-2"></i>Dokumentasi & Galeri</a></li>
+            <li class="nav-item"><a href="{% url 'admin_ulasan' %}" class="nav-link"><i class="bi bi-star-half me-2"></i>Ulasan Pelanggan</a></li>
+            <li class="nav-item"><a href="{% url 'admin_customer' %}" class="nav-link"><i class="bi bi-people-fill me-2"></i>Data Customer</a></li>
+            <li class="nav-item mt-2"><a href="{% url 'beranda' %}" class="nav-link text-info"><i class="bi bi-globe me-2"></i>Lihat Website</a></li>
+        </ul>
+        <a href="{% url 'logout' %}" class="btn btn-danger w-100 rounded-pill"><i class="bi bi-box-arrow-left me-2"></i>Logout</a>
+    </div>
+    <div class="flex-grow-1 p-4 overflow-auto">
+        <div class="glass-admin p-3 mb-4 d-flex justify-content-between align-items-center">
+            <h4 class="mb-0 fw-bold">Admin Panel — Rakha Outdoor Majalengka</h4>
+            <span class="badge bg-success px-3 py-2 rounded-pill"><i class="bi bi-person-circle me-1"></i>Hi, {{ user.username }}</span>
+        </div>
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        /* Mencegah semua gambar di-drag, diseleksi, atau diklik kanan untuk dibuka di new tab */
+        img {
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            pointer-events: none;
+        }
+    </style>
+    <script>
+        document.addEventListener('contextmenu', function (e) {
+            if (e.target && e.target.tagName === 'IMG') {
+                e.preventDefault();
+            }
+        });
+        document.addEventListener('dragstart', function (e) {
+            if (e.target && e.target.tagName === 'IMG') {
+                e.preventDefault();
+            }
+        });
+    </script>
+
+    <!-- ==================== FITUR SUARA OTOMATIS SAAT TOMBOL DIKLIK (TTS) ==================== -->
+    <style>
+        .voice-toggle-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 96px;
+            z-index: 1060;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid rgba(110, 247, 178, 0.55);
+            background: rgba(15, 44, 33, 0.92);
+            color: #6ef7b2;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .voice-toggle-btn:hover {
+            transform: scale(1.08);
+        }
+        .voice-toggle-btn.muted {
+            border-color: rgba(255, 255, 255, 0.35);
+            color: #aaa;
+            background: rgba(30, 30, 30, 0.9);
+        }
+    </style>
+
+    <button type="button" class="voice-toggle-btn" id="voiceToggleBtn" title="Suara Tombol: Aktif (klik untuk mematikan)">
+        <i class="bi bi-volume-up-fill" id="voiceToggleIcon"></i>
+    </button>
+
+    <script>
+        (function() {
+            let voiceEnabled = localStorage.getItem('rakha_voice_enabled') !== 'false';
+            const btn = document.getElementById('voiceToggleBtn');
+            const icon = document.getElementById('voiceToggleIcon');
+
+            function updateBtnUI() {
+                if (!btn || !icon) return;
+                if (voiceEnabled) {
+                    btn.classList.remove('muted');
+                    icon.className = 'bi bi-volume-up-fill';
+                    btn.title = 'Suara Tombol: Aktif (klik untuk mematikan)';
+                } else {
+                    btn.classList.add('muted');
+                    icon.className = 'bi bi-volume-mute-fill';
+                    btn.title = 'Suara Tombol: Nonaktif (klik untuk menyalakan)';
+                }
+            }
+
+            function speakText(text) {
+                if (!voiceEnabled || !('speechSynthesis' in window) || !text) return;
+                const clean = text.replace(/\s+/g, ' ').trim();
+                if (!clean || clean.length > 80) return;
+                try {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(clean);
+                    utter.lang = 'id-ID';
+                    utter.rate = 1.05;
+                    utter.pitch = 1.0;
+                    window.speechSynthesis.speak(utter);
+                } catch (e) {}
+            }
+
+            if (btn) {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    voiceEnabled = !voiceEnabled;
+                    localStorage.setItem('rakha_voice_enabled', voiceEnabled ? 'true' : 'false');
+                    updateBtnUI();
+                    if (voiceEnabled) {
+                        speakText('Fitur suara aktif');
+                    } else if ('speechSynthesis' in window) {
+                        window.speechSynthesis.cancel();
+                    }
+                });
+            }
+
+            document.addEventListener('click', function(e) {
+                if (!voiceEnabled) return;
+                const el = e.target.closest('button, a, .nav-link, .ai-chip, .btn');
+                if (!el || el.id === 'voiceToggleBtn') return;
+
+                let label = el.getAttribute('aria-label') || el.getAttribute('title') || el.innerText || el.textContent || '';
+                label = label.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim();
+                if (el.id === 'aiFabBtn') label = 'Tanya Rakha AI';
+                if (el.id === 'aiCloseBtn') label = 'Tutup Rakha AI';
+                if (label) speakText(label);
+            }, true);
+
+            updateBtnUI();
+        })();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% extends 'rental/base.html' %}
+{% block content %}
+<div class="bg-animated" style="background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1920&q=80');"></div>
+<div class="bg-overlay"></div>
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="glass-panel p-4">
+            <h5 class="fw-bold mb-1">Catat Jadwal Pendakian</h5>
+            <small class="text-white-50 d-block mb-3">Pencatatan jadwal ini tidak mengurangi stok alat.</small>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-success w-100 rounded-pill fw-bold">Simpan Jadwal</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="glass-panel p-4">
+            <h5 class="fw-bold mb-3">Riwayat Jadwal Pendakian Saya</h5>
+            <div class="table-responsive bg-white text-dark rounded-3 p-2">
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Gunung Tujuan</th><th>Alat</th><th>Tanggal</th><th>Catatan</th></tr></thead>
+                    <tbody>
+                        {% for j in jadwal_list %}
+                        <tr><td>{{ j.gunung_tujuan }}</td><td>{{ j.produk.nama_produk|default:"-" }}</td><td>{{ j.tgl_berangkat }} - {{ j.tgl_pulang }}</td><td>{{ j.catatan|default:"-" }}</td></tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="text-center text-muted">Belum ada jadwal tercatat.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

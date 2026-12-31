@@ -1,0 +1,603 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rakha Outdoor Majalengka</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes kenBurns {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.08); }
+        }
+        .bg-animated {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-size: cover;
+            background-position: center;
+            animation: kenBurns 28s ease-in-out infinite alternate;
+        }
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(135deg, rgba(10, 26, 20, 0.35), rgba(10, 22, 18, 0.45));
+        }
+        .navbar-glass {
+            background: rgba(12, 34, 25, 0.25) !important;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-bottom: none !important;
+            box-shadow: none !important;
+        }
+        .nav-link { font-weight: 500; letter-spacing: 0.4px; font-size: 0.88rem; transition: color 0.2s; }
+        .nav-link:hover { color: #6ef7b2 !important; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.11);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 18px;
+            color: #ffffff;
+            animation: fadeInUp 0.7s ease-out both;
+        }
+        .float-slow { animation: floatY 4s ease-in-out infinite; }
+
+        @keyframes slowPan {
+            0% { transform: scale(1.0) translate(0, 0); }
+            50% { transform: scale(1.08) translate(-1%, -1%); }
+            100% { transform: scale(1.0) translate(1%, 0.5%); }
+        }
+        @keyframes driftOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.22; }
+            50% { transform: translate(28px, -34px) scale(1.12); opacity: 0.35; }
+        }
+        .global-bg-animated {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background-image: url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1920&q=90');
+            background-size: cover;
+            background-position: center 60%;
+            animation: slowPan 32s ease-in-out infinite alternate;
+            filter: none;
+        }
+        .global-bg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: linear-gradient(135deg, rgba(8, 22, 16, 0.48), rgba(10, 20, 18, 0.56));
+        }
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(70px);
+            z-index: -1;
+            pointer-events: none;
+            animation: driftOrb 18s ease-in-out infinite;
+        }
+        .orb-1 { width: 340px; height: 340px; background: rgba(110, 247, 178, 0.20); top: 10%; left: 5%; }
+        .orb-2 { width: 280px; height: 280px; background: rgba(212, 163, 115, 0.16); bottom: 12%; right: 8%; animation-delay: 4s; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-dark text-white">
+    <div class="global-bg-animated"></div>
+    <div class="global-bg-overlay"></div>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-glass sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{% url 'beranda' %}">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="34" height="34" class="rounded-2" style="flex-shrink:0;">
+                    <rect width="120" height="120" rx="22" fill="#0f1f19"/>
+                    <path d="M28 92V28h34c16 0 26 9 26 23 0 11-7 19-18 22l22 19H72L53 75H45v17H28zm17-32h15c7 0 11-4 11-10s-4-9-11-9H45v19z" fill="#1B4332" stroke="#D4A373" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M28 74l20-24 14 16 10-12 20 20" fill="none" stroke="#D4A373" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="88" cy="30" r="4" fill="#D4A373"/>
+                </svg>
+                <span>RAKHA OUTDOOR</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-1">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'beranda' %}">BERANDA</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'produk_list' %}">KATALOG ALAT</a></li>
+                    <li class="nav-item"><a class="nav-link text-warning" href="{% url 'rekomendasi_pintar' %}"><i class="bi bi-magic me-1"></i>REKOMENDASI</a></li>
+                    {% if user.is_authenticated %}
+                        {% if user.role == 'customer' %}
+                            <li class="nav-item"><a class="nav-link" href="{% url 'customer_dashboard' %}">DASHBOARD</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{% url 'customer_transaksi' %}">TRANSAKSI</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{% url 'customer_jadwal' %}">JADWAL</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{% url 'customer_lapor_kerusakan' %}">LAPOR RUSAK</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{% url 'customer_dokumentasi' %}">DOKUMENTASI</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{% url 'beri_ulasan' %}">ULASAN</a></li>
+                        {% else %}
+                            <li class="nav-item"><a class="nav-link text-warning fw-bold" href="{% url 'admin_dashboard' %}"><i class="bi bi-speedometer2 me-1"></i>ADMIN PANEL</a></li>
+                        {% endif %}
+                        <li class="nav-item"><a class="btn btn-outline-light btn-sm ms-2 px-3 rounded-pill" href="{% url 'logout' %}">LOGOUT</a></li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'register' %}">REGISTER</a></li>
+                        <li class="nav-item"><a class="btn btn-success btn-sm ms-2 px-4 rounded-pill fw-semibold" href="{% url 'login' %}">LOGIN</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show shadow" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </div>
+
+    
+    <!-- ==================== FOOTER RAKHA OUTDOOR ==================== -->
+    <footer class="mt-5 pt-5 pb-4 text-white" style="
+        background: rgba(12, 34, 25, 0.25);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        border-top: 1px solid rgba(110, 247, 178, 0.15);
+    ">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Kolom 1: Logo & Identitas Rakha Outdoor -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="46" height="46" class="rounded-3 shadow-sm" style="flex-shrink:0;">
+                            <rect width="120" height="120" rx="22" fill="#0f1f19"/>
+                            <path d="M28 92V28h34c16 0 26 9 26 23 0 11-7 19-18 22l22 19H72L53 75H45v17H28zm17-32h15c7 0 11-4 11-10s-4-9-11-9H45v19z" fill="#1B4332" stroke="#D4A373" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M28 74l20-24 14 16 10-12 20 20" fill="none" stroke="#D4A373" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="88" cy="30" r="4" fill="#D4A373"/>
+                        </svg>
+                        <div>
+                            <h5 class="fw-bold mb-0" style="color: #ffffff; letter-spacing: 0.5px;">RAKHA OUTDOOR</h5>
+                            <small style="color: #6ef7b2;">Majalengka • Rental Alat Pendakian</small>
+                        </div>
+                    </div>
+
+                    <ul class="list-unstyled small text-white-50 d-flex flex-column gap-2 mb-0">
+                        <li class="d-flex gap-2 align-items-start">
+                            <i class="bi bi-geo-alt-fill mt-1" style="color: #6ef7b2;"></i>
+                            <span>Jl. H. Jian No.38, RT.9/RW.3, Cipete Utara, Kec. Kby. Baru, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12150</span>
+                        </li>
+                        <li class="d-flex gap-2 align-items-center">
+                            <i class="bi bi-clock-fill" style="color: #6ef7b2;"></i>
+                            <span>Setiap hari, 09:00 - 21:00 WIB</span>
+                        </li>
+                        <li class="d-flex gap-2 align-items-center">
+                            <i class="bi bi-envelope-fill" style="color: #6ef7b2;"></i>
+                            <a href="mailto:rakhaoutdoor@gmail.com" class="text-white-50 text-decoration-none">rakhaoutdoor@gmail.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 2: Informasi -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3 text-white">Informasi</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="{% url 'produk_list' %}" class="text-white-50 text-decoration-none">Katalog Alat </a></li>
+                        <li><a href="{% url 'rekomendasi_pintar' %}" class="text-white-50 text-decoration-none">Rekomendasi Pintar</a></li>
+                        <li><a href="{% url 'customer_dokumentasi' %}" class="text-white-50 text-decoration-none">Dokumentasi & Galeri</a></li>
+                        <li><a href="{% url 'beri_ulasan' %}" class="text-white-50 text-decoration-none">Ulasan Pelanggan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Tentang Rakha Outdoor -->
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3 text-white">Tentang Rakha</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="{% url 'beranda' %}" class="text-white-50 text-decoration-none">Beranda</a></li>
+                        <li><a href="{% url 'login' %}" class="text-white-50 text-decoration-none">Login</a></li>
+                        <li><a href="{% url 'register' %}" class="text-white-50 text-decoration-none">Register Member</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Layanan Bantuan -->
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3 text-white">Layanan Bantuan</h6>
+                    <p class="small text-white-50 mb-2">Kontak Kami</p>
+                    <a href="https://wa.me/6281237536434" target="_blank" class="text-decoration-none d-inline-block">
+                        <div class="d-flex align-items-center gap-2 text-white mb-1">
+                            <i class="bi bi-whatsapp fs-5" style="color: #6ef7b2;"></i>
+                            <span class="small fw-semibold">WhatsApp Kami</span>
+                        </div>
+                        <h5 class="fw-bold mb-0" style="color: #6ef7b2; letter-spacing: 0.5px;">0812 3753 6434</h5>
+                    </a>
+                </div>
+            </div>
+
+            <hr style="border-color: rgba(110, 247, 178, 0.2);" class="my-4">
+            <div class="text-center small text-white-50">
+                &copy; 2026 <strong class="text-white">Rakha Outdoor</strong>. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        /* Mencegah semua gambar di-drag, diseleksi, atau diklik kanan untuk dibuka di new tab */
+        img {
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            pointer-events: none;
+        }
+    </style>
+    <script>
+        document.addEventListener('contextmenu', function (e) {
+            if (e.target && e.target.tagName === 'IMG') {
+                e.preventDefault();
+            }
+        });
+        document.addEventListener('dragstart', function (e) {
+            if (e.target && e.target.tagName === 'IMG') {
+                e.preventDefault();
+            }
+        });
+    </script>
+
+    <!-- ==================== FLOATING AI ASSISTANT (POJOK KANAN BAWAH) ==================== -->
+    <style>
+        .ai-fab {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1060;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid rgba(110, 247, 178, 0.7);
+            background: linear-gradient(135deg, #1b4332, #0f2c21);
+            color: #6ef7b2;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(110, 247, 178, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.65rem;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .ai-fab:hover {
+            transform: scale(1.08);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(110, 247, 178, 0.45);
+        }
+        .ai-fab-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #ffc107;
+            color: #111;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 999px;
+            border: 1px solid #0f1f19;
+        }
+        .ai-chat-window {
+            position: fixed;
+            bottom: 96px;
+            right: 24px;
+            width: 345px;
+            max-width: calc(100vw - 32px);
+            height: 455px;
+            max-height: calc(100vh - 130px);
+            z-index: 1060;
+            background: rgba(12, 30, 23, 0.96);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(110, 247, 178, 0.35);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .ai-chat-window.open {
+            display: flex;
+            animation: fadeInUp 0.25s ease-out both;
+        }
+        .ai-chat-header {
+            background: linear-gradient(135deg, rgba(27, 67, 50, 0.95), rgba(15, 44, 33, 0.95));
+            padding: 13px 16px;
+            border-bottom: 1px solid rgba(110, 247, 178, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .ai-chat-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .ai-msg {
+            padding: 9px 13px;
+            border-radius: 14px;
+            font-size: 0.84rem;
+            line-height: 1.45;
+            max-width: 88%;
+            word-wrap: break-word;
+        }
+        .ai-msg.bot {
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #eefbf4;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+        .ai-msg.user {
+            background: #198754;
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        .ai-quick-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 0 14px 10px 14px;
+        }
+        .ai-chip {
+            font-size: 0.72rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(110, 247, 178, 0.35);
+            background: rgba(110, 247, 178, 0.08);
+            color: #6ef7b2;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .ai-chip:hover {
+            background: rgba(110, 247, 178, 0.22);
+        }
+        .ai-chat-footer {
+            padding: 10px 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            gap: 8px;
+            background: rgba(8, 22, 16, 0.7);
+        }
+    </style>
+
+    <button type="button" class="ai-fab" id="aiFabBtn" title="Tanya Rakha AI">
+        <i class="bi bi-robot"></i>
+        <span class="ai-fab-badge">AI</span>
+    </button>
+
+    <div class="ai-chat-window" id="aiChatWindow">
+        <div class="ai-chat-header">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-stars fs-5" style="color: #6ef7b2;"></i>
+                <div>
+                    <div class="fw-bold text-white" style="font-size: 0.92rem; line-height: 1.1;">Rakha AI</div>
+                    <small style="color: #6ef7b2; font-size: 0.7rem;">● Online • Asisten Sewa Alat</small>
+                </div>
+            </div>
+            <button type="button" class="btn-close btn-close-white btn-sm" id="aiCloseBtn"></button>
+        </div>
+
+        <div class="ai-chat-body" id="aiChatBody">
+            <div class="ai-msg bot">
+                Halo! 👋 Saya <b>Rakha AI</b>. Ada yang bisa dibantu? Tanya harga alat, cek stok, atau minta rekomendasi paket pendakian!
+            </div>
+        </div>
+
+        <div class="ai-quick-chips">
+            <span class="ai-chip" onclick="sendQuickAI('Alat termurah apa?')">💰 Termurah</span>
+            <span class="ai-chip" onclick="sendQuickAI('Rekomendasi buat pemula')">🎒 Pemula</span>
+            <span class="ai-chip" onclick="sendQuickAI('Harga tenda')">⛺ Harga Tenda</span>
+            <span class="ai-chip" onclick="sendQuickAI('Cara sewa gimana?')">📋 Cara Sewa</span>
+        </div>
+
+        <form class="ai-chat-footer" id="aiChatForm">
+            <input type="text" id="aiInput" class="form-control form-control-sm bg-dark text-white border-secondary rounded-pill px-3" placeholder="Ketik pertanyaan..." autocomplete="off">
+            <button type="submit" class="btn btn-success btn-sm rounded-circle px-2" style="width:34px;height:34px;">
+                <i class="bi bi-send-fill"></i>
+            </button>
+        </form>
+    </div>
+
+    <script>
+        (function() {
+            const fab = document.getElementById('aiFabBtn');
+            const win = document.getElementById('aiChatWindow');
+            const closeBtn = document.getElementById('aiCloseBtn');
+            const form = document.getElementById('aiChatForm');
+            const input = document.getElementById('aiInput');
+            const body = document.getElementById('aiChatBody');
+
+            function getCookie(name) {
+                let cookieValue = null;
+                if (document.cookie && document.cookie !== '') {
+                    const cookies = document.cookie.split(';');
+                    for (let i = 0; i < cookies.length; i++) {
+                        const cookie = cookies[i].trim();
+                        if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                            break;
+                        }
+                    }
+                }
+                return cookieValue;
+            }
+
+            function appendMsg(html, role) {
+                const div = document.createElement('div');
+                div.className = 'ai-msg ' + role;
+                div.innerHTML = html;
+                body.appendChild(div);
+                body.scrollTop = body.scrollHeight;
+            }
+
+            async function sendMessage(text) {
+                if (!text.trim()) return;
+                appendMsg(text.replace(/</g, '&lt;').replace(/>/g, '&gt;'), 'user');
+                input.value = '';
+
+                const typing = document.createElement('div');
+                typing.className = 'ai-msg bot';
+                typing.innerHTML = '<span class="text-white-50"><i>Mengetik...</i></span>';
+                body.appendChild(typing);
+                body.scrollTop = body.scrollHeight;
+
+                try {
+                    const res = await fetch('/ai-chat/', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': getCookie('csrftoken') || ''
+                        },
+                        body: JSON.stringify({ message: text })
+                    });
+                    const data = await res.json();
+                    typing.remove();
+                    appendMsg(data.reply || 'Maaf, terjadi kendala.', 'bot');
+                } catch (err) {
+                    typing.remove();
+                    appendMsg('Koneksi terputus. Coba beberapa saat lagi.', 'bot');
+                }
+            }
+
+            window.sendQuickAI = function(txt) {
+                if (!win.classList.contains('open')) win.classList.add('open');
+                sendMessage(txt);
+            };
+
+            if (fab && win) {
+                fab.addEventListener('click', () => {
+                    win.classList.toggle('open');
+                    if (win.classList.contains('open')) input.focus();
+                });
+            }
+            if (closeBtn) closeBtn.addEventListener('click', () => win.classList.remove('open'));
+            if (form) form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                sendMessage(input.value);
+            });
+        })();
+    </script>
+
+
+    <!-- ==================== FITUR SUARA OTOMATIS SAAT TOMBOL DIKLIK (TTS) ==================== -->
+    <style>
+        .voice-toggle-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 96px;
+            z-index: 1060;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid rgba(110, 247, 178, 0.55);
+            background: rgba(15, 44, 33, 0.92);
+            color: #6ef7b2;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .voice-toggle-btn:hover {
+            transform: scale(1.08);
+        }
+        .voice-toggle-btn.muted {
+            border-color: rgba(255, 255, 255, 0.35);
+            color: #aaa;
+            background: rgba(30, 30, 30, 0.9);
+        }
+    </style>
+
+    <button type="button" class="voice-toggle-btn" id="voiceToggleBtn" title="Suara Tombol: Aktif (klik untuk mematikan)">
+        <i class="bi bi-volume-up-fill" id="voiceToggleIcon"></i>
+    </button>
+
+    <script>
+        (function() {
+            let voiceEnabled = localStorage.getItem('rakha_voice_enabled') !== 'false';
+            const btn = document.getElementById('voiceToggleBtn');
+            const icon = document.getElementById('voiceToggleIcon');
+
+            function updateBtnUI() {
+                if (!btn || !icon) return;
+                if (voiceEnabled) {
+                    btn.classList.remove('muted');
+                    icon.className = 'bi bi-volume-up-fill';
+                    btn.title = 'Suara Tombol: Aktif (klik untuk mematikan)';
+                } else {
+                    btn.classList.add('muted');
+                    icon.className = 'bi bi-volume-mute-fill';
+                    btn.title = 'Suara Tombol: Nonaktif (klik untuk menyalakan)';
+                }
+            }
+
+            function speakText(text) {
+                if (!voiceEnabled || !('speechSynthesis' in window) || !text) return;
+                const clean = text.replace(/\s+/g, ' ').trim();
+                if (!clean || clean.length > 80) return;
+                try {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(clean);
+                    utter.lang = 'id-ID';
+                    utter.rate = 1.05;
+                    utter.pitch = 1.0;
+                    window.speechSynthesis.speak(utter);
+                } catch (e) {}
+            }
+
+            if (btn) {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    voiceEnabled = !voiceEnabled;
+                    localStorage.setItem('rakha_voice_enabled', voiceEnabled ? 'true' : 'false');
+                    updateBtnUI();
+                    if (voiceEnabled) {
+                        speakText('Fitur suara aktif');
+                    } else if ('speechSynthesis' in window) {
+                        window.speechSynthesis.cancel();
+                    }
+                });
+            }
+
+            document.addEventListener('click', function(e) {
+                if (!voiceEnabled) return;
+                const el = e.target.closest('button, a, .nav-link, .ai-chip, .btn');
+                if (!el || el.id === 'voiceToggleBtn') return;
+
+                let label = el.getAttribute('aria-label') || el.getAttribute('title') || el.innerText || el.textContent || '';
+                label = label.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim();
+                if (el.id === 'aiFabBtn') label = 'Tanya Rakha AI';
+                if (el.id === 'aiCloseBtn') label = 'Tutup Rakha AI';
+                if (label) speakText(label);
+            }, true);
+
+            updateBtnUI();
+        })();
+    </script>
+
+</body>
+</html>

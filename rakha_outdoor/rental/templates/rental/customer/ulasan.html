@@ -1,0 +1,58 @@
+{% extends 'rental/base.html' %}
+{% block content %}
+<div class="bg-animated" style="background-image: url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1920&q=80');"></div>
+<div class="bg-overlay"></div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="glass-panel p-4 shadow-lg">
+            <h4 class="fw-bold mb-1"><i class="bi bi-star-fill text-warning me-2"></i>Beri Ulasan & Rating</h4>
+            <p class="small text-white-50 mb-4">Bagikan pengalamanmu menggunakan alat dari Rakha Outdoor Majalengka.</p>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Alat yang Disewa (Opsional)</label>
+                    {{ form.produk }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Rating Bintang</label>
+                    {{ form.rating }}
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small fw-semibold">Komentar / Ulasan</label>
+                    {{ form.komentar }}
+                </div>
+                <button type="submit" class="btn btn-success w-100 rounded-pill fw-semibold">
+                    <i class="bi bi-send-fill me-2"></i>Kirim Ulasan
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="glass-panel p-4 shadow-lg">
+            <h4 class="fw-bold mb-3"><i class="bi bi-chat-left-quote-fill me-2" style="color:#6ef7b2;"></i>Riwayat Ulasan Saya</h4>
+            {% for u in ulasan_saya %}
+                <div class="p-3 rounded-3 mb-3" style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.12);">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="text-warning fw-bold">
+                            {% if u.rating == 5 %}★★★★★{% elif u.rating == 4 %}★★★★☆{% elif u.rating == 3 %}★★★☆☆{% elif u.rating == 2 %}★★☆☆☆{% else %}★☆☆☆☆{% endif %}
+                            <small class="text-white-50 ms-1">({{ u.rating }}/5)</small>
+                        </span>
+                        <small class="text-white-50">{{ u.created_at|date:"d M Y" }}</small>
+                    </div>
+                    {% if u.produk %}
+                        <span class="badge bg-success bg-opacity-75 mb-2">{{ u.produk.nama_produk }}</span>
+                    {% endif %}
+                    <p class="mb-0 small">{{ u.komentar }}</p>
+                </div>
+            {% empty %}
+                <div class="text-center py-4 text-white-50">
+                    <i class="bi bi-chat-dots fs-1 d-block mb-2"></i>
+                    Kamu belum pernah menulis ulasan. Yuk bagikan pengalaman pendakianmu!
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,190 @@
+{% extends 'rental/base.html' %}
+{% block content %}
+<div class="glass-panel p-4 p-md-5 mb-4">
+    <div class="text-center mb-4">
+        <span class="badge bg-warning text-dark px-3 py-2 rounded-pill mb-2">
+            <i class="bi bi-magic me-1"></i>Rekomendasi Pintar
+        </span>
+        <h2 class="fw-bold text-white mb-2">Rekomendasi Paket & Budget Pendakian</h2>
+        <p class="text-white-50 mb-0">Atur rencana pendakian atau budgetmu untuk mendapatkan kombinasi alat terbaik dari Rakha Outdoor.</p>
+    </div>
+
+    <!-- ==================== TABS NAVIGASI ==================== -->
+    <ul class="nav nav-pills justify-content-center gap-2 mb-4">
+        <li class="nav-item">
+            <a class="nav-link rounded-pill px-4 {% if tab == 'wizard' or not tab %}active bg-success{% else %}text-white border border-light border-opacity-25{% endif %}" href="?tab=wizard">
+                <i class="bi bi-compass me-1"></i>Wizard Paket
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link rounded-pill px-4 {% if tab == 'budget' %}active bg-success{% else %}text-white border border-light border-opacity-25{% endif %}" href="?tab=budget">
+                <i class="bi bi-wallet2 me-1"></i>Filter Budget
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link rounded-pill px-4 {% if tab == 'termurah' %}active bg-success{% else %}text-white border border-light border-opacity-25{% endif %}" href="?tab=termurah">
+                <i class="bi bi-tags me-1"></i>Alat Termurah
+            </a>
+        </li>
+    </ul>
+
+    <!-- ==================== TAB 1: WIZARD PAKET ==================== -->
+    {% if tab == 'wizard' or not tab %}
+        <div class="p-3 p-md-4 rounded-4 mb-4" style="background: rgba(12, 30, 23, 0.55); border: 1px solid rgba(110, 247, 178, 0.25);">
+            <form method="get" class="row g-3 align-items-end">
+                <input type="hidden" name="tab" value="wizard">
+                <div class="col-md-3">
+                    <label class="form-label small text-white-50">Tujuan / Tipe</label>
+                    <select name="w_tujuan" class="form-select bg-dark text-white border-secondary">
+                        <option value="pemula" {% if w_tujuan == 'pemula' %}selected{% endif %}>Camp Santai / Pemula</option>
+                        <option value="gunung" {% if w_tujuan == 'gunung' %}selected{% endif %}>Pendakian Gunung</option>
+                        <option value="keluarga" {% if w_tujuan == 'keluarga' %}selected{% endif %}>Camping Keluarga</option>
+                        <option value="tektok" {% if w_tujuan == 'tektok' %}selected{% endif %}>Tektok / Ultralight</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small text-white-50">Jumlah Orang</label>
+                    <input type="number" name="w_orang" min="1" value="{{ w_orang|default:2 }}" class="form-control bg-dark text-white border-secondary">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small text-white-50">Durasi (Hari)</label>
+                    <input type="number" name="w_hari" min="1" max="7" value="{{ w_hari|default:2 }}" class="form-control bg-dark text-white border-secondary">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small text-white-50">Budget Total (Rp)</label>
+                    <input type="number" name="w_budget" min="0" value="{{ w_budget|default:250000 }}" class="form-control bg-dark text-white border-secondary">
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-success w-100 rounded-pill fw-semibold">
+                        <i class="bi bi-search me-1"></i>Cari
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        {% if profil_w %}
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                    <h5 class="fw-bold text-white mb-0">{{ profil_w.judul }}</h5>
+                    <small class="text-white-50">Rekomendasi untuk {{ w_orang }} orang • {{ w_hari }} hari</small>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="badge bg-success px-3 py-2 rounded-pill">Total: Rp {{ wizard_total|floatformat:0 }}</span>
+                    <span class="badge bg-info text-dark px-3 py-2 rounded-pill">Per Orang: Rp {{ wizard_per_orang|floatformat:0 }}</span>
+                    <span class="badge bg-warning text-dark px-3 py-2 rounded-pill">Sisa: Rp {{ wizard_sisa|floatformat:0 }}</span>
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="row g-4">
+            {% for item in wizard_hasil %}
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow" style="background: rgba(14, 34, 26, 0.82); color: #fff; border-radius: 16px; overflow: hidden;">
+                    <div style="overflow:hidden; height:170px;">
+                        <img src="{{ item.produk.get_gambar }}" class="w-100 h-100" style="object-fit:cover;" alt="{{ item.produk.nama_produk }}">
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success bg-opacity-75">{{ item.produk.kategori.nama_kategori }}</span>
+                            <span class="badge bg-warning text-dark">Qty: {{ item.qty }}</span>
+                        </div>
+                        <h6 class="card-title fw-bold mb-1">{{ item.produk.nama_produk }}</h6>
+                        <p class="fw-bold mb-1" style="color: #6ef7b2;">Rp {{ item.biaya|floatformat:0 }}</p>
+                        <p class="small text-white-50 mb-3">{{ item.alasan }}</p>
+                        {% if item.produk.stok > 0 %}
+                            <a href="{% url 'booking_produk' item.produk.id %}" class="btn btn-success btn-sm w-100 mt-auto rounded-pill">Ajukan Sewa</a>
+                        {% else %}
+                            <button class="btn btn-secondary btn-sm w-100 mt-auto rounded-pill" disabled>Habis</button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-white-50 py-4">
+                Belum ada rekomendasi paket untuk kriteria ini. Coba naikkan budget atau ubah durasi.
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- ==================== TAB 2: FILTER BUDGET ==================== -->
+    {% if tab == 'budget' %}
+        <div class="p-3 p-md-4 rounded-4 mb-4" style="background: rgba(12, 30, 23, 0.55); border: 1px solid rgba(110, 247, 178, 0.25);">
+            <form method="get" class="row g-3 align-items-end">
+                <input type="hidden" name="tab" value="budget">
+                <div class="col-md-5">
+                    <label class="form-label small text-white-50">Budget Maksimal (Rp)</label>
+                    <input type="number" name="budget" min="0" value="{{ budget|default:100000 }}" class="form-control bg-dark text-white border-secondary">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small text-white-50">Durasi (Hari)</label>
+                    <input type="number" name="hari" min="1" max="7" value="{{ hari|default:2 }}" class="form-control bg-dark text-white border-secondary">
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-success w-100 rounded-pill fw-semibold">
+                        <i class="bi bi-funnel me-1"></i>Hitung Budget
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="badge bg-success px-3 py-2 rounded-pill">Total Biaya: Rp {{ total_biaya|floatformat:0 }}</span>
+            <span class="badge bg-warning text-dark px-3 py-2 rounded-pill">Sisa Budget: Rp {{ sisa_budget|floatformat:0 }}</span>
+        </div>
+
+        <div class="row g-4">
+            {% for item in rekomendasi_budget %}
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow" style="background: rgba(14, 34, 26, 0.82); color: #fff; border-radius: 16px; overflow: hidden;">
+                    <div style="overflow:hidden; height:170px;">
+                        <img src="{{ item.produk.get_gambar }}" class="w-100 h-100" style="object-fit:cover;" alt="{{ item.produk.nama_produk }}">
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge bg-success bg-opacity-75 mb-2 align-self-start">{{ item.produk.kategori.nama_kategori }}</span>
+                        <h6 class="card-title fw-bold mb-1">{{ item.produk.nama_produk }}</h6>
+                        <p class="fw-bold mb-1" style="color: #6ef7b2;">Rp {{ item.biaya|floatformat:0 }}</p>
+                        <p class="small text-white-50 mb-3">{{ item.alasan }}</p>
+                        {% if item.produk.stok > 0 %}
+                            <a href="{% url 'booking_produk' item.produk.id %}" class="btn btn-success btn-sm w-100 mt-auto rounded-pill">Ajukan Sewa</a>
+                        {% else %}
+                            <button class="btn btn-secondary btn-sm w-100 mt-auto rounded-pill" disabled>Habis</button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-white-50 py-4">
+                Belum ada alat yang sesuai dengan budget tersebut.
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- ==================== TAB 3: ALAT TERMURAH ==================== -->
+    {% if tab == 'termurah' %}
+        <div class="row g-4">
+            {% for p in produk_termurah %}
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow" style="background: rgba(14, 34, 26, 0.82); color: #fff; border-radius: 16px; overflow: hidden;">
+                    <div style="overflow:hidden; height:170px;">
+                        <img src="{{ p.get_gambar }}" class="w-100 h-100" style="object-fit:cover;" alt="{{ p.nama_produk }}">
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <span class="badge bg-success bg-opacity-75 mb-2 align-self-start">{{ p.kategori.nama_kategori }}</span>
+                        <h6 class="card-title fw-bold mb-1">{{ p.nama_produk }}</h6>
+                        <p class="fw-bold mb-1" style="color: #6ef7b2;">Rp {{ p.harga_sewa|floatformat:0 }} / hari</p>
+                        <p class="small text-white-50 mb-3">Tersedia: {{ p.stok }} / {{ p.stok_total }} unit</p>
+                        {% if p.stok > 0 %}
+                            <a href="{% url 'booking_produk' p.id %}" class="btn btn-success btn-sm w-100 mt-auto rounded-pill">Ajukan Sewa</a>
+                        {% else %}
+                            <button class="btn btn-secondary btn-sm w-100 mt-auto rounded-pill" disabled>Habis</button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

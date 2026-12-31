@@ -1,0 +1,42 @@
+{% extends 'rental/base.html' %}
+{% block content %}
+<div class="bg-animated" style="background-image: url('https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1920&q=80');"></div>
+<div class="bg-overlay"></div>
+
+<div class="glass-panel p-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+        <h3 class="fw-bold mb-1"><i class="bi bi-images me-2" style="color: #6ef7b2;"></i>Dokumentasi dan Galeri</h3>
+        <p class="small text-white-50 mb-0">Kumpulan foto dokumentasi dan momen bersama Rakha Outdoor.</p>
+    </div>
+    <a href="{% url 'customer_dashboard' %}" class="btn btn-outline-light btn-sm rounded-pill px-3"><i class="bi bi-arrow-left me-1"></i>Kembali ke Dashboard</a>
+</div>
+
+<div class="glass-panel p-4">
+    <div class="row g-3">
+        {% for d in dok_list %}
+        <div class="col-6 col-md-4 col-lg-3">
+            <div class="rounded-3 overflow-hidden border border-secondary border-opacity-25 h-100 d-flex flex-column bg-dark bg-opacity-50">
+                {% if d.get_foto %}
+                    <img src="{{ d.get_foto }}" alt="{{ d.judul }}" class="img-fluid" style="height: 175px; width: 100%; object-fit: cover;">
+                {% else %}
+                    <div class="bg-dark d-flex align-items-center justify-content-center text-white-50" style="height: 175px;">
+                        <i class="bi bi-image fs-1"></i>
+                    </div>
+                {% endif %}
+                <div class="p-3 d-flex flex-column flex-grow-1">
+                    <div class="fw-bold small text-white mb-1">{{ d.judul }}</div>
+                    {% if d.keterangan %}
+                        <p class="small text-white-50 mb-0">{{ d.keterangan }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-white-50 py-5">
+            <i class="bi bi-images fs-1 d-block mb-2"></i>
+            Belum ada foto dokumentasi yang diunggah.
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

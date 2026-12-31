@@ -1,0 +1,82 @@
+{% extends 'rental/base.html' %}
+{% block content %}
+<div class="bg-animated" style="background-image: url('https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1920&q=80');"></div>
+<div class="bg-overlay"></div>
+
+<div class="glass-panel p-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+        <h3 class="fw-bold mb-1">Halo, {{ user.username }}!</h3>
+        <p class="small text-white-50 mb-0">Ringkasan aktivitas penyewaan, jadwal pendakian, dan laporan Anda.</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <a href="{% url 'produk_list' %}" class="btn btn-success btn-sm rounded-pill px-3">Ajukan Sewa</a>
+        <a href="{% url 'customer_jadwal' %}" class="btn btn-outline-light btn-sm rounded-pill px-3">Catat Jadwal</a>
+        <a href="{% url 'customer_lapor_kerusakan' %}" class="btn btn-outline-warning btn-sm rounded-pill px-3">Lapor Kerusakan</a>
+        <a href="{% url 'customer_dokumentasi' %}" class="btn btn-outline-light btn-sm rounded-pill px-3"><i class="bi bi-images me-1"></i>Dokumentasi</a>
+        <a href="{% url 'beri_ulasan' %}" class="btn btn-outline-info btn-sm rounded-pill px-3">Beri Ulasan</a>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3"><div class="glass-panel p-3 text-center"><small class="text-white-50">Total Penyewaan</small><h2 class="fw-bold text-white mb-0">{{ total_sewa }}</h2></div></div>
+    <div class="col-md-3"><div class="glass-panel p-3 text-center"><small class="text-white-50">Sedang Disewa</small><h2 class="fw-bold text-info mb-0">{{ sedang_disewa }}</h2></div></div>
+    <div class="col-md-3"><div class="glass-panel p-3 text-center"><small class="text-white-50">Menunggu Persetujuan</small><h2 class="fw-bold text-warning mb-0">{{ menunggu }}</h2></div></div>
+    <div class="col-md-3"><div class="glass-panel p-3 text-center"><small class="text-white-50">Jadwal Pendakian</small><h2 class="fw-bold mb-0" style="color:#6ef7b2;">{{ total_jadwal }}</h2></div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="glass-panel p-4 h-100">
+            <h5 class="fw-bold mb-3">Status Penyewaan Terbaru</h5>
+            <div class="table-responsive bg-white text-dark rounded-3 p-2">
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Alat</th><th>Tanggal</th><th>Status</th></tr></thead>
+                    <tbody>
+                        {% for t in transaksi_terbaru %}
+                        <tr><td>{{ t.produk.nama_produk }}</td><td>{{ t.tgl_rental }}</td><td><span class="badge bg-success">{{ t.get_status_rental_display }}</span></td></tr>
+                        {% empty %}
+                        <tr><td colspan="3" class="text-center text-muted">Belum ada penyewaan.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="glass-panel p-4 h-100">
+            <h5 class="fw-bold mb-3">Jadwal Pendakian Saya</h5>
+            <ul class="list-group list-group-flush rounded-3 overflow-hidden">
+                {% for j in jadwal_terbaru %}
+                <li class="list-group-item bg-light text-dark">
+                    <div class="fw-bold">{{ j.gunung_tujuan }}</div>
+                    <small class="text-muted">{{ j.tgl_berangkat }} s/d {{ j.tgl_pulang }}</small>
+                </li>
+                {% empty %}
+                <li class="list-group-item bg-light text-muted text-center">Belum ada jadwal tercatat.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="glass-panel p-4 mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0"><i class="bi bi-camera-fill me-2" style="color: #D4A373;"></i>Galeri Dokumentasi Pendakian</h5>
+        <a href="{% url 'customer_dokumentasi' %}" class="btn btn-outline-light btn-sm rounded-pill px-3">Lihat Semua</a>
+    </div>
+    <div class="row g-3">
+        <div class="col-6 col-md-3">
+            <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80" class="img-fluid rounded-3" style="height:140px;width:100%;object-fit:cover;" alt="Camp Sunrise">
+        </div>
+        <div class="col-6 col-md-3">
+            <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=600&q=80" class="img-fluid rounded-3" style="height:140px;width:100%;object-fit:cover;" alt="Api Unggun">
+        </div>
+        <div class="col-6 col-md-3">
+            <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=600&q=80" class="img-fluid rounded-3" style="height:140px;width:100%;object-fit:cover;" alt="Trekking">
+        </div>
+        <div class="col-6 col-md-3">
+            <img src="https://images.unsplash.com/photo-1537905569824-f89f14cceb68?auto=format&fit=crop&w=600&q=80" class="img-fluid rounded-3" style="height:140px;width:100%;object-fit:cover;" alt="Camp Malam">
+        </div>
+    </div>
+</div>
+{% endblock %}
